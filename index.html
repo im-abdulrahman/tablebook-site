@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TableBook — Fast Table &amp; Counter Billing Software</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Satisfy&display=swap"
+  rel="stylesheet"
+/>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="navbar">
+    <button type="button" class="brand brand-btn" onclick="switchScreen('overview')" aria-label="TableBook Home">
+      <img src="/assets/TextIcon.png" alt="TableBook" class="brand-wordmark-img" />
+    </button>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <button
+        type="button"
+        class="nav-phone-btn"
+        id="desktopPhoneCopyBtn"
+        aria-label="Copy support phone number +91 9172551570"
+        onclick="copyPhoneNumber('+91 9172551570', this)"
+      >
+        <svg class="phone-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span class="phone-copy-label">+91 9172551570</span>
+      </button>
+
+      <button type="button" class="nav-tab active" data-screen="overview" onclick="switchScreen('overview')">Overview</button>
+      <button type="button" class="nav-tab" data-screen="features" onclick="switchScreen('features')">Features</button>
+      <button type="button" class="nav-tab" data-screen="pricing" onclick="switchScreen('pricing')">Pricing</button>
+      <button type="button" class="nav-tab" data-screen="guide" onclick="switchScreen('guide')">User Guide</button>
+      <button type="button" class="nav-tab" data-screen="about" onclick="switchScreen('about')">About Us</button>
+      <button type="button" class="nav-tab" data-screen="contact" onclick="switchScreen('contact')">Contact Us</button>
+    </nav>
+
+    <button
+      type="button"
+      class="mobile-menu-btn"
+      id="mobileMenuBtn"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="mobileSideMenu"
+      onclick="toggleMobileMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- MOBILE ATTACHED SUBNAV BAR (SMARTPHONES ONLY) -->
+  <div class="mobile-phone-subnav" aria-label="Quick Phone Copy">
+    <button
+      type="button"
+      class="mobile-phone-copy-btn"
+      id="mobilePhoneCopyBtn"
+      aria-label="Copy support phone number +91 9172551570"
+      onclick="copyPhoneNumber('+91 9172551570', this)"
+    >
+      <svg class="phone-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+      </svg>
+      <span class="phone-copy-label">+91 9172551570</span>
+    </button>
+  </div>
+
+  <!-- MOBILE SIDE MENU BACKDROP & DRAWER -->
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" onclick="closeMobileMenu()" aria-hidden="true"></div>
+  <aside class="mobile-side-drawer" id="mobileSideMenu" aria-label="Mobile Navigation Menu" aria-hidden="true">
+    <div class="mobile-drawer-header">
+      <img src="/assets/TextIcon.png" alt="TableBook" class="brand-wordmark-img" />
+      <button type="button" class="close-btn" aria-label="Close navigation menu" onclick="closeMobileMenu()">&times;</button>
+    </div>
+
+    <div class="mobile-drawer-links">
+      <button type="button" class="drawer-nav-btn active" data-screen="overview" onclick="selectMobileScreen('overview')">Overview</button>
+      <button type="button" class="drawer-nav-btn" data-screen="features" onclick="selectMobileScreen('features')">Features</button>
+      <button type="button" class="drawer-nav-btn" data-screen="pricing" onclick="selectMobileScreen('pricing')">Pricing</button>
+      <button type="button" class="drawer-nav-btn" data-screen="guide" onclick="selectMobileScreen('guide')">User Guide</button>
+      <button type="button" class="drawer-nav-btn" data-screen="about" onclick="selectMobileScreen('about')">About Us</button>
+      <button type="button" class="drawer-nav-btn" data-screen="contact" onclick="selectMobileScreen('contact')">Contact Us</button>
+    </div>
+  </aside>
+
+  <!-- SINGLE-SCREEN MAIN PANEL -->
+  <main class="hero" id="top">
+    <div class="fixed-bg-shape" aria-hidden="true">
+      <img src="/assets/bg-restaurant-staff.jpg" alt="" />
+    </div>
+
+    <!-- SCREEN 1: OVERVIEW (DEFAULT) -->
+    <div class="screen-panel active" id="screen-overview">
+      <div class="hero-left">
+        <div class="hero-left-backdrop" aria-hidden="true"></div>
+        <h1>Quick &amp; Effortless Billing</h1>
+
+        <p class="hero-subtitle">
+          Built for busy restaurants and counters, this fast POS software streamlines table management, parcel takeaways, and shortcut order entry with instant KOT printing. Enjoy accurate billing, bill splitting, custom logo and barcode receipts, staff access controls, and daily sales reports—backed by a 1-year license and 24/7 support
+        </p>
+
+        <div class="cta-stack">
+          <!-- FULL DOWNLOAD: Opens setup guide + download dialog -->
+          <button id="downloadBtn" type="button" class="btn-primary btn-with-icon" onclick="openDownloadDialog('full')">
+            <span class="btn-icon-box is-solid" aria-hidden="true">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M4 15v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2" />
+              </svg>
+            </span>
+            <span>Download TableBook Pro (exe)</span>
+          </button>
+
+          <!-- DEMO DOWNLOAD: Opens setup guide + trial download dialog -->
+          <button id="downloadDemoBtn" type="button" class="btn-secondary btn-demo-outline btn-with-icon" onclick="openDownloadDialog('demo')">
+            <span class="btn-icon-box is-soft" aria-hidden="true">
+              <svg class="btn-icon btn-icon-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M4 15v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2" />
+              </svg>
+            </span>
+            <span>Download Trial Version (exe)</span>
+          </button>
+
+          <hr class="cta-divider" />
+
+          <!-- FREE DEMO BOOK -->
+          <button type="button" class="btn-secondary btn-demo-book btn-with-icon" onclick="openDemoModal()">
+            <span class="btn-icon-box is-soft" aria-hidden="true">
+              <svg class="btn-icon btn-icon-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </span>
+            <span>Book Live Demo</span>
+          </button>
+
+          <div class="hero-meta-list" aria-label="Key system highlights">
+            <span class="meta-chip">
+              <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              Win 7/8/10/11 (64-bit)
+            </span>
+            <span class="meta-chip">
+              <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <path d="M8 15h8" />
+                <path d="M10 13l-2 2 2 2" />
+                <path d="M14 13l2 2-2 2" />
+              </svg>
+              58mm to 112mm Thermal
+            </span>
+            <span class="meta-chip">
+              <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+              </svg>
+              Secure Database
+            </span>
+            <span class="meta-chip">
+              <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9" />
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                <rect x="6" y="14" width="12" height="8" />
+              </svg>
+              Fastest thermal printing
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE: TOP TITLE + CARDLESS TOP-IN / BOTTOM-OUT 5-PNG LOOP -->
+      <div class="hero-right">
+        <div class="floating-png-loop" id="clockwiseStage">
+          <div class="png-viewport">
+            <div class="png-top-tag tag-enter" id="pngTopTag">Tables Management</div>
+
+            <img
+              src="/assets/showcase_image1.png"
+              alt="Tables Management"
+              class="png-slide active"
+              data-tag="Tables Management"
+              data-title="Sections and Tables Management Terminal"
+            />
+            <img
+              src="/assets/showcase_image2.png"
+              alt="Easy Cart Punch"
+              class="png-slide"
+              data-tag="Easy Cart Punch"
+              data-title="Order Cart, KOT, Split Bill and print"
+            />
+            <img
+              src="/assets/showcase_image5.png"
+              alt="Fast KOT &amp; Bill Print"
+              class="png-slide"
+              data-tag="Fast KOT &amp; Bill Print"
+              data-title="Fast Bill Printing, KOT and Split Bills"
+            />
+            <img
+              src="/assets/showcase_image3.png"
+              alt="Product Analytics"
+              class="png-slide"
+              data-tag="Product Analytics"
+              data-title="Top Selling Products And Analytics"
+            />
+            <img
+              src="/assets/showcase_image4.png"
+              alt="Daily Sales Reports"
+              class="png-slide"
+              data-tag="Daily Sales Reports"
+              data-title="Daily &amp; Date-Wise Sales Reports"
+            />
+          </div>
+
+          <div class="floating-controls">
+            <span class="stage-caption" id="stageCaption">Sections and Tables Management Terminal</span>
+            <div class="stage-dots">
+              <button type="button" class="stage-dot active" aria-label="Slide 1" onclick="goToSlide(0)"></button>
+              <button type="button" class="stage-dot" aria-label="Slide 2" onclick="goToSlide(1)"></button>
+              <button type="button" class="stage-dot" aria-label="Slide 3" onclick="goToSlide(2)"></button>
+              <button type="button" class="stage-dot" aria-label="Slide 4" onclick="goToSlide(3)"></button>
+              <button type="button" class="stage-dot" aria-label="Slide 5" onclick="goToSlide(4)"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: FEATURES -->
+    <div class="screen-panel" id="screen-features">
+      <div class="panel-box-wide features-showcase-box">
+        <div class="features-hero-banner">
+          <h2 class="features-heading">Core Features</h2>
+          <p class="features-subheading">
+            Built for busy restaurants, hotels, and counters needing fast KOT, thermal receipts &amp; reports
+          </p>
+        </div>
+
+        <div class="features-scroll-area" tabindex="0" aria-label="Scrollable features list">
+          <div class="features-grid" id="featuresGrid">
+            <article class="tb-feature-card" style="--badge-bg: #2563eb;">
+              <div class="tb-card-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 6 2 18 2 18 9" />
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                  <rect x="6" y="14" width="12" height="8" />
+                </svg>
+              </div>
+              <div class="tb-card-content">
+                <h3>KOT Printing</h3>
+                <p>Send kitchen order tickets immediately as orders are punched for fast kitchen prep.</p>
+              </div>
+            </article>
+
+            <article class="tb-feature-card" style="--badge-bg: #e11d48;">
+              <div class="tb-card-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+              </div>
+              <div class="tb-card-content">
+                <h3>Customized Tables &amp; Sections</h3>
+                <p>Configure dining halls, family rooms, and table layouts with live table status.</p>
+              </div>
+            </article>
+
+            <article class="tb-feature-card" style="--badge-bg: #0f172a;">
+              <div class="tb-card-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                  <line x1="3" y1="6" x2="21" y2="6" />
+                  <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+              </div>
+              <div class="tb-card-content">
+                <h3>Parcel Takeaway</h3>
+                <p>Handle takeaway and counter orders rapidly without waiting on table assignment.</p>
+              </div>
+            </article>
+
+            <article class="tb-feature-card" style="--badge-bg: #7c3aed;">
+              <div class="tb-card-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10" />
+                  <line x1="12" y1="20" x2="12" y2="4" />
+                  <line x1="6" y1="20" x2="6" y2="14" />
+                </svg>
+              </div>
+              <div class="tb-card-content">
+                <h3>Daily Sells Reports</h3>
+                <p>Track daily sales totals, top-moving items, and performance trends clearly.</p>
+              </div>
+            </article>
+
+            <article class="tb-feature-card" style="--badge-bg: #0284c7;">
+              <div class="tb-card-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="6" width="20" height="12" rx="2" />
+                  <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8" />
+                </svg>
+              </div>
+              <div class="tb-card-content">
+                <h3>Short Keys &amp; Item Codes</h3>
+                <p>Punch menu items using numeric item codes and fast keyboard shortcuts.</p>
+              </div>
+            </article>
+
+            <article class="tb-feature-card" style="--badge-bg: #4f46e5;">
+              <div class="tb-card-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <div class="tb-card-content">
+                <h3>Staff Desk Management</h3>
+                <p>Manage counter operators and staff roles with controlled screen access.</p>
+              </div>
+            </article>
+
+            <article class="tb-feature-card" style="--badge-bg: #d97706;">
+              <div class="tb-card-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="2" width="16" height="20" rx="2" />
+                  <line x1="8" y1="6" x2="16" y2="6" />
+                  <line x1="8" y1="10" x2="10" y2="10" />
+                  <line x1="14" y1="10" x2="16" y2="10" />
+                  <line x1="8" y1="14" x2="10" y2="14" />
+                  <line x1="14" y1="14" x2="16" y2="14" />
+                  <line x1="8" y1="18" x2="16" y2="18" />
+                </svg>
+              </div>
+              <div class="tb-card-content">
+                <h3>Calculation Engine</h3>
+                <p>Compute subtotals, discounts, adjustments, and final payable totals accurately.</p>
+              </div>
+            </article>
+
+            <article class="tb-feature-card" style="--badge-bg: #db2777;">
+              <div class="tb-card-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <polyline points="21 15 16 10 5 21" />
+                </svg>
+              </div>
+              <div class="tb-card-content">
+                <h3>Custom Logo on Bill Prints</h3>
+                <p>Print your restaurant or shop logo on receipts for clean counter branding.</p>
+              </div>
+            </article>
+
+            <article class="tb-feature-card" style="--badge-bg: #0d9488;">
+              <div class="tb-card-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 5v14M7 5v14M11 5v14M15 5v14M19 5v14M21 5v14" />
+                </svg>
+              </div>
+              <div class="tb-card-content">
+                <h3>Barcodes on Bill Prints</h3>
+                <p>Generate barcode strips on printed bills for quick verification and tracking.</p>
+              </div>
+            </article>
+
+            <article class="tb-feature-card" style="--badge-bg: #ea580c;">
+              <div class="tb-card-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="6" r="3" />
+                  <circle cx="6" cy="18" r="3" />
+                  <line x1="20" y1="4" x2="8.12" y2="15.88" />
+                  <line x1="14.47" y1="14.48" x2="20" y2="20" />
+                  <line x1="8.12" y1="8.12" x2="12" y2="12" />
+                </svg>
+              </div>
+              <div class="tb-card-content">
+                <h3>Split Bill &amp; Print Preview</h3>
+                <p>Preview receipts, split shared table bills smoothly, and issue final bills cleanly.</p>
+              </div>
+            </article>
+
+            <article class="tb-feature-card" style="--badge-bg: #16a34a;">
+              <div class="tb-card-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <polyline points="9 12 11 14 15 10" />
+                </svg>
+              </div>
+              <div class="tb-card-content">
+                <h3>1-Year Validity</h3>
+                <p>Uninterrupted daily counter billing across a full 1-year license cycle.</p>
+              </div>
+            </article>
+
+            <article class="tb-feature-card" style="--badge-bg: #475569;">
+              <div class="tb-card-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                  <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+                </svg>
+              </div>
+              <div class="tb-card-content">
+                <h3>24/7 Support</h3>
+                <p>Round-the-clock assistance for counter setup, printer help, and support.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: PRICING -->
+    <div class="screen-panel" id="screen-pricing">
+      <div class="tb-pricing-sheet">
+        <div class="tb-pricing-head">
+          <h2>Choose Your Setup</h2>
+          <p>
+            Every feature unlocked for fast restaurant, hotel, and counter billing
+          </p>
+        </div>
+
+        <div class="tb-pricing-cards">
+          <article class="tb-pkg-card is-blue" data-plan="Base Plan ₹0 + 1-Year Subscription ₹2,499">
+            <div class="tb-pkg-top">
+              <h3 class="tb-pkg-name">Base Plan</h3>
+              <div class="tb-pkg-price">₹0</div>
+              <div class="tb-pkg-sub">Single Outlet &bull; All Features</div>
+            </div>
+
+            <ul class="tb-pkg-list">
+              <li>All TableBook features included</li>
+              <li>1 Outlet installation</li>
+              <li>Remote installation</li>
+              <li>24/7 Customer support</li>
+              <li>7 Days refund policy</li>
+            </ul>
+
+            <div class="tb-pkg-footer">
+              <div class="tb-pkg-sub-price">1-Year Subscription: ₹2,499</div>
+              <button
+                type="button"
+                class="tb-pkg-btn is-light"
+                onclick="selectPlanAndOpenDemo('Base Plan ₹0 + 1-Year Subscription ₹2,499')"
+              >
+                Book Demo
+              </button>
+            </div>
+          </article>
+
+          <article class="tb-pkg-card is-white" data-plan="Pro Setup ₹1,999 + 1-Year Subscription ₹2,499">
+            <div class="tb-pkg-top">
+              <h3 class="tb-pkg-name">Pro Setup</h3>
+              <div class="tb-pkg-price">₹1,999</div>
+              <div class="tb-pkg-sub">Single Outlet &bull; All Features</div>
+            </div>
+
+            <ul class="tb-pkg-list">
+              <li>All TableBook features included</li>
+              <li>1 Outlet installation</li>
+              <li>Support team visit for setup</li>
+              <li>Free Initial Catalog Upload</li>
+              <li>24/7 Customer support</li>
+              <li>7 Days refund policy</li>
+            </ul>
+
+            <div class="tb-pkg-footer">
+              <div class="tb-pkg-sub-price">1-Year Subscription: ₹2,499</div>
+              <button
+                type="button"
+                class="tb-pkg-btn is-muted"
+                onclick="selectPlanAndOpenDemo('Pro Setup ₹1,999 + 1-Year Subscription ₹2,499')"
+              >
+                Book Demo
+              </button>
+            </div>
+          </article>
+
+          <article class="tb-pkg-card is-white" data-plan="Multi-Outlet ₹7,999 + 1-Year Subscription ₹2,499">
+            <div class="tb-pkg-top">
+              <h3 class="tb-pkg-name">Multi-Outlet</h3>
+              <div class="tb-pkg-price">₹7,999</div>
+              <div class="tb-pkg-sub">Up to 5 Outlets &bull; All Features</div>
+            </div>
+
+            <ul class="tb-pkg-list">
+              <li>All TableBook features included</li>
+              <li>Up to 5 outlets installation</li>
+              <li>Support team visit for setup</li>
+              <li>Free Initial Catalog Upload</li>
+              <li>24/7 Customer support</li>
+              <li>7 Days refund policy</li>
+            </ul>
+
+            <div class="tb-pkg-footer">
+              <div class="tb-pkg-sub-price">1-Year Subscription: ₹2,499</div>
+              <button
+                type="button"
+                class="tb-pkg-btn is-muted"
+                onclick="selectPlanAndOpenDemo('Multi-Outlet ₹7,999 + 1-Year Subscription ₹2,499')"
+              >
+                Book Demo
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: USER GUIDE -->
+    <div class="screen-panel" id="screen-guide">
+      <div class="guide-sheet">
+        <div class="guide-header">
+          <div>
+            <h2>User Guide &amp; Video Tutorials</h2>
+            <p class="section-desc">
+              Click any topic (1–11) to watch in the built-in player or open directly in YouTube.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="guide-open-app-btn"
+            id="guideOpenYouTubeAppBtn"
+            onclick="openSelectedVideoInYouTubeApp()"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            <span>Open in YouTube App</span>
+          </button>
+        </div>
+
+        <div class="guide-layout">
+          <div class="guide-topics-panel" role="list" aria-label="User Guide Video Topics">
+            <div id="guideTopicsList" class="guide-topics-list"></div>
+          </div>
+
+          <div class="guide-player-panel" aria-live="polite">
+            <div class="guide-player-card">
+              <div class="guide-player-meta">
+                <button
+                  type="button"
+                  class="guide-mobile-back-btn"
+                  id="guideMobileBackBtn"
+                  onclick="backToGuideTopicsList(true)"
+                  aria-label="Back to video list"
+                >
+                  &larr; Back
+                </button>
+                <span class="guide-player-badge" id="guideActiveNumber">1</span>
+                <div class="guide-player-titles">
+                  <h3 id="guideActiveTitleEn">How to download and install</h3>
+                  <p id="guideActiveTitleHi">डाउनलोड और इंस्टॉल कैसे करें</p>
+                </div>
+              </div>
+
+              <div class="guide-webview-frame" id="guideWebViewContainer">
+                <iframe
+                  id="guideYouTubeIframe"
+                  title="YouTube Guide Video Player"
+                  src=""
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+
+              <div class="guide-player-footer">
+                <span class="guide-player-hint" id="guideLaunchStatus">
+                  Playing in WebView player. On mobile, tap "Open in YouTube App" to launch the app if installed.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 5: DOWNLOAD -->
+    <div class="screen-panel" id="screen-download">
+      <div class="panel-box-center">
+        <h2>Download TableBook for Windows</h2>
+        <p class="section-desc">
+          Compatible with Windows 7, 8, 10 &amp; 11 (64-bit) &bull; Local secure database &bull; 58mm to 112mm thermal printers.
+        </p>
+        <div class="panel-actions-row">
+          <button type="button" class="btn-primary btn-with-icon" onclick="openDownloadDialog('full')">
+            <span>Start .exe Download</span>
+          </button>
+          <button type="button" class="btn-secondary btn-with-icon" onclick="switchScreen('overview')">
+            <span>Back to Showcase</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 6: ABOUT US -->
+    <section class="screen-panel" id="screen-about" aria-label="About TableBook">
+      <div class="about-sheet">
+        <header class="about-header">
+          <div>
+            <h2 class="about-title">TableBook</h2>
+            <p class="about-version">Version 7.0.1 (Latest)</p>
+          </div>
+          <span class="about-badge">
+            <span class="about-badge-dot" aria-hidden="true"></span>
+            Rehani Developers &amp; Production
+          </span>
+        </header>
+
+        <div class="about-mission-card">
+          <div class="about-section-label">
+            <svg class="about-label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span>Our Mission &amp; Vision</span>
+          </div>
+          <p>
+            At Rehani Developers &amp; production, our vision is to empower restaurants, cafes, and retail businesses with enterprise-grade, seamless billing software that requires minimal hardware overhead and low maintenance.
+          </p>
+          <p>
+            Built specifically for high-speed counter operations, TableBook combines keyboard-first navigation, instant dual thermal receipt &amp; KOT printing, and accurate local data reliability—so you can focus on serving your customers without technical interruptions.
+          </p>
+        </div>
+
+        <div class="about-pillars-grid">
+          <article class="about-pillar-card">
+            <div class="about-pillar-head">
+              <span class="about-pillar-icon is-bolt" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+              </span>
+              <h3>Keyboard-First Speed</h3>
+            </div>
+            <p>Mouse-free billing shortcuts built for peak rush hours.</p>
+          </article>
+
+          <article class="about-pillar-card">
+            <div class="about-pillar-head">
+              <span class="about-pillar-icon is-printer" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 6 2 18 2 18 9" />
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                  <rect x="6" y="14" width="12" height="8" />
+                </svg>
+              </span>
+              <h3>Dual Thermal Printing</h3>
+            </div>
+            <p>Simultaneous customer receipt &amp; kitchen KOT routing.</p>
+          </article>
+
+          <article class="about-pillar-card">
+            <div class="about-pillar-head">
+              <span class="about-pillar-icon is-wrench" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                </svg>
+              </span>
+              <h3>Low Maintenance</h3>
+            </div>
+            <p>Lightweight architecture with secure database.</p>
+          </article>
+        </div>
+
+        <footer class="about-meta-footer">
+          <strong>Developed &amp; Maintained by Rehani Developers</strong>
+          <span>&copy; 2026 @rehaniDevelopers &bull; All Rights Reserved &bull; Built for Windows</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- SCREEN 7: CONTACT US -->
+    <section class="screen-panel" id="screen-contact" aria-label="Contact TableBook">
+      <div class="about-sheet">
+        <header class="about-header">
+          <div>
+            <h2 class="about-title">Contact Us</h2>
+            <p class="about-version">24/7 Customer Support, Sales &amp; Technical Assistance</p>
+          </div>
+          <span class="about-badge">
+            <span class="about-badge-dot" aria-hidden="true"></span>
+            Rehani Developers &amp; Production
+          </span>
+        </header>
+
+        <div class="about-mission-card">
+          <div class="about-section-label">
+            <svg class="about-label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span>Get In Touch</span>
+          </div>
+          <p>
+            Need help installing TableBook, configuring 58mm to 112mm thermal printers, scheduling a live counter demo, or choosing a plan for your outlet? Reach our support and sales team directly through WhatsApp or email.
+          </p>
+        </div>
+
+        <div class="about-support-section">
+          <div class="about-section-label is-muted">
+            <svg class="about-label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+            </svg>
+            <span>Direct Contact Channels</span>
+          </div>
+
+          <div class="about-support-grid">
+            <a class="about-support-card" href="https://wa.me/919172551570?text=Hello%20TableBook%20Team%2C%20I%20need%20assistance." target="_blank" rel="noopener noreferrer">
+              <div class="about-support-top">
+                <span class="about-support-icon is-whatsapp" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                </span>
+                <span>WhatsApp Support &amp; Sales</span>
+              </div>
+              <div class="about-support-value is-green">+91 9172551570 (Click to chat)</div>
+            </a>
+
+            <a class="about-support-card" href="mailto:rehaniproduction@gmail.com?subject=TableBook%20Support%20%26%20Inquiry">
+              <div class="about-support-top">
+                <span class="about-support-icon is-mail" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </span>
+                <span>Official Email Support</span>
+              </div>
+              <div class="about-support-value is-blue">rehaniproduction@gmail.com</div>
+            </a>
+          </div>
+        </div>
+
+        <footer class="about-meta-footer">
+          <strong>Developed &amp; Maintained by Rehani Developers</strong>
+          <span>&copy; 2026 @rehaniDevelopers &bull; All Rights Reserved &bull; Built for Windows</span>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+ <!-- DOWNLOAD & SETUP GUIDE DIALOG -->
+  <div class="modal-overlay" id="downloadDialogModal" aria-hidden="true">
+    <div class="modal-card download-dialog-card" role="dialog" aria-modal="true" aria-labelledby="downloadDialogTitle">
+      <div class="modal-header download-dialog-header">
+        <div>
+          <span class="download-dialog-kicker" id="downloadDialogBadge">Windows Setup (.exe)</span>
+          <h3 id="downloadDialogTitle">How to Download &amp; Install</h3>
+          <p class="download-dialog-sub">डाउनलोड और इंस्टॉल कैसे करें</p>
+        </div>
+        <button type="button" class="close-btn" aria-label="Close download dialog" onclick="closeDownloadDialog()">&times;</button>
+      </div>
+
+      <div class="download-video-box">
+        <iframe
+          id="downloadGuideIframe"
+          title="How to Download and Install TableBook"
+          src=""
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <hr class="download-video-divider" />
+
+      <div class="download-dialog-action-area">
+        <button
+          type="button"
+          id="dialogStartDownloadBtn"
+          class="btn-primary btn-with-icon full-width"
+          onclick="triggerDialogFileDownload()"
+        >
+          <span class="btn-icon-box is-solid" aria-hidden="true">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M4 15v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2" />
+            </svg>
+          </span>
+          <span id="dialogDownloadBtnLabel">Download TableBook Pro (.exe)</span>
+        </button>
+
+        <div class="round-progress-box" id="roundProgressBox" hidden>
+          <div class="round-progress-ring-wrap" aria-hidden="true">
+            <svg class="round-progress-svg" viewBox="0 0 76 76">
+              <circle class="round-progress-track" cx="38" cy="38" r="32" />
+              <circle
+                class="round-progress-fill"
+                id="roundProgressCircle"
+                cx="38"
+                cy="38"
+                r="32"
+              />
+            </svg>
+            <span class="round-progress-percent" id="roundProgressPercent">0%</span>
+          </div>
+          <div class="round-progress-meta">
+            <strong id="roundProgressTitle">Preparing download...</strong>
+            <span id="roundProgressSub">Starting file transfer from GitHub</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FREE DEMO BOOK MODAL -->
+  <div class="modal-overlay" id="demoModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+      <div class="modal-header">
+        <h3 id="demoModalTitle">Free Demo Book</h3>
+        <button type="button" class="close-btn" aria-label="Close modal" onclick="closeDemoModal()">&times;</button>
+      </div>
+
+      <form id="demoForm" onsubmit="submitDemoForm(event)">
+        <label for="demoName">Name *</label>
+        <input type="text" id="demoName" name="name" required placeholder="Enter your full name" />
+
+        <label for="demoAddress">Address *</label>
+        <textarea id="demoAddress" name="address" rows="2" required placeholder="Shop / Restaurant name, street, city"></textarea>
+
+        <div class="form-grid-2">
+          <div>
+            <label for="demoPincode">Pincode *</label>
+            <input
+              type="text"
+              id="demoPincode"
+              name="pincode"
+              inputmode="numeric"
+              pattern="[0-9]{6}"
+              maxlength="6"
+              required
+              placeholder="6-digit pincode"
+            />
+          </div>
+
+          <div>
+            <label for="demoContact">Contact Number *</label>
+            <input
+              type="tel"
+              id="demoContact"
+              name="contact"
+              inputmode="numeric"
+              pattern="[0-9]{10}"
+              maxlength="10"
+              required
+              placeholder="10-digit mobile"
+            />
+          </div>
+        </div>
+
+        <div class="demo-form-status" id="demoFormStatus" role="status" aria-live="polite"></div>
+
+        <button type="submit" id="demoSubmitBtn" class="btn-primary btn-with-icon full-width">
+          <span>Book Demo</span>
+        </button>
+
+        <button type="button" class="demo-wa-fallback" onclick="openDemoWhatsAppFallback()">
+          Or send via WhatsApp (optional)
+        </button>
+      </form>
+
+      <!-- CELEBRATION DONE CONFIRMATION SCREEN -->
+      <div class="demo-done-screen" id="demoDoneScreen" hidden>
+        <div class="demo-burst-stage" aria-hidden="true">
+          <span class="burst-particle burst-yellow"></span>
+          <span class="burst-particle burst-orange"></span>
+          <span class="burst-particle burst-blue"></span>
+          <span class="burst-particle burst-purple"></span>
+
+          <svg class="burst-shape burst-pentagon" viewBox="0 0 20 20" fill="none">
+            <polygon
+              points="10,2 18.5,8.2 15.2,18 4.8,18 1.5,8.2"
+              stroke="#ef4444"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+          <svg class="burst-shape burst-diamond" viewBox="0 0 18 18" fill="none">
+            <rect
+              x="9"
+              y="1.8"
+              width="10.2"
+              height="10.2"
+              rx="1.5"
+              transform="rotate(45 9 1.8)"
+              stroke="#22c55e"
+              stroke-width="2.2"
+            />
+          </svg>
+
+          <div class="demo-done-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+              <path class="demo-check-path" d="M5.5 12.5l4.2 4.2L18.5 7.8" />
+            </svg>
+          </div>
+        </div>
+
+        <span class="demo-done-pill">Demo Booked</span>
+        <h4 class="demo-done-title">Request Confirmed</h4>
+        <p class="demo-done-lead">
+          TableBook team will contact you within a few hours to schedule your live counter &amp; KOT walkthrough.
+        </p>
+
+        <button type="button" class="btn-primary demo-done-btn" onclick="closeDemoModal()">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
